@@ -1,0 +1,36 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "jogjaweb/jw-webp-upload",
+    "description": "Converts every JPEG and PNG upload to WebP and deletes the original file to save disk space.",
+    "type": "wordpress-plugin",
+    "keywords": ["wordpress", "plugin", "webp", "images", "media"],
+    "homepage": "https://github.com/nugweb/jw-webp-upload",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "JogjaWeb",
+            "homepage": "https://jogjaweb.com/"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/nugweb/jw-webp-upload/issues",
+        "source": "https://github.com/nugweb/jw-webp-upload"
+    },
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "scripts": {
+        "lint": "phpcs",
+        "lint:fix": "phpcbf"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Files that stay out of the release zip (git archive / GitHub "Download ZIP").
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.distignore export-ignore
+/.editorconfig export-ignore
+/composer.json export-ignore
+/phpcs.xml.dist export-ignore

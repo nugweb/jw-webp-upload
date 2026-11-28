@@ -1,0 +1,32 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 builds jw-webp-upload.zip and attaches it to a GitHub release.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the plugin version
+        run: |
+          version="$(grep -m1 -E '^ \* Version:' jw-webp-upload.php | sed -E 's/^ \* Version:[[:space:]]*//')"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match plugin version ${version}" >&2
+            exit 1
+          fi
+
+      - name: Build the zip (dev files are export-ignored in .gitattributes)
+        run: git archive --format=zip --prefix=jw-webp-upload/ -o jw-webp-upload.zip HEAD
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: jw-webp-upload.zip
+          generate_release_notes: true

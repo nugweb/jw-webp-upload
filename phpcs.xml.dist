@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<ruleset name="JW WebP Upload">
+	<description>WordPress Coding Standards for JW WebP Upload.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="jw_wu"/>
+				<element value="JW_WU"/>
+				<element value="JW\WebpUpload"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Classes in src/ follow PSR-4 file naming, like WooCommerce's own src/ folder. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/src/*</exclude-pattern>
+	</rule>
+</ruleset>
